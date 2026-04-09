@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cyrus Ronquillo — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #13161d;
+      --surface2: #1a1e28;
+      --accent: #00e5a0;
+      --accent2: #4f8aff;
+      --text: #e8eaf0;
+      --muted: #7a7f94;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: .4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(13,15,20,.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--accent);
+      letter-spacing: -.5px;
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 8px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all .25s;
+      letter-spacing: .3px;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface2);
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Glowing orbs */
+    #hero::before, #hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+    }
+    #hero::before {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,229,160,.18) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    #hero::after {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(79,138,255,.15) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+      animation: drift 10s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 640px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,229,160,.1);
+      border: 1px solid rgba(0,229,160,.25);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .5px;
+      margin-bottom: 28px;
+      animation: fadeUp .6s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .4; transform: scale(.7); }
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+      animation: fadeUp .6s .1s ease both;
+    }
+
+    .hero-name span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto 40px;
+      animation: fadeUp .6s .2s ease both;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #0d0f14;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      animation: fadeUp .6s .3s ease both;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(0,229,160,.3);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── AVATAR ─── */
+    .avatar-wrap {
+      width: 130px; height: 130px;
+      margin: 0 auto 32px;
+      position: relative;
+      animation: fadeUp .5s ease both;
+    }
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent), var(--accent2), var(--accent));
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar-inner {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      overflow: hidden;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-label {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--text);
+      margin-bottom: 32px;
+      line-height: 1.2;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ─── ABOUT CARD ─── */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 36px;
+      align-items: start;
+      transition: border-color .3s;
+    }
+    .about-card:hover { border-color: rgba(0,229,160,.2); }
+
+    .about-avatar {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0d0f14;
+      flex-shrink: 0;
+    }
+
+    .about-text p { color: var(--muted); font-size: .975rem; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .78rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* ─── HOBBIES GRID ─── */
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .hobby-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: all .3s;
+      cursor: default;
+    }
+    .hobby-card:hover {
+      border-color: rgba(0,229,160,.25);
+      transform: translateY(-4px);
+      background: var(--surface2);
+    }
+    .hobby-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .hobby-label {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ─── FAVORITES ─── */
+    .fav-list { display: flex; flex-direction: column; gap: 12px; }
+    .fav-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all .25s;
+    }
+    .fav-item:hover {
+      border-color: rgba(79,138,255,.3);
+      transform: translateX(6px);
+      background: var(--surface2);
+    }
+    .fav-num {
+      font-family: 'Syne', sans-serif;
+      font-size: .75rem;
+      font-weight: 800;
+      color: var(--accent2);
+      width: 28px;
+      text-align: center;
+    }
+    .fav-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      background: var(--surface2);
+    }
+    .fav-name { font-weight: 500; flex: 1; }
+    .fav-arrow { color: var(--muted); font-size: .85rem; }
+
+    /* ─── CONTACT ─── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all .25s;
+    }
+    .contact-card:hover {
+      border-color: rgba(0,229,160,.3);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.3);
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(0,229,160,.15), rgba(79,138,255,.15));
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-meta { font-size: .78rem; color: var(--muted); margin-bottom: 3px; }
+    .contact-val { font-size: .9rem; font-weight: 500; word-break: break-all; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: .82rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    footer span { color: var(--accent); font-weight: 600; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links a { padding: 5px 9px; font-size: .8rem; }
+      .about-card { grid-template-columns: 1fr; }
+      .about-avatar { width: 60px; height: 60px; font-size: 1.4rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">CR.</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#favorites">Sites</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="avatar-wrap">
+      <div class="avatar-inner">CR</div>
+    </div>
+    <div class="hero-badge">✦ Open to opportunities</div>
+    <h1 class="hero-name">Cyrus<br/><span>Ronquillo</span></h1>
+    <p class="hero-sub">BSIT Student specializing in Web Systems &amp; Technologies — building for the web, one line at a time.</p>
+    <a class="hero-cta" href="#about">View Profile ↓</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="divider"></div>
+<section class="section" id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title">About Me</h2>
+  <div class="about-card">
+    <div class="about-avatar">CR</div>
+    <div class="about-text">
+      <p>Hello! My name is <strong style="color:var(--text)">Cyrus</strong>. I'm currently studying Information Technology with a focus on web development, technology, and creating meaningful digital experiences. This profile was built as part of my Web Systems and Technologies laboratory activity.</p>
+      <div class="tag-row">
+        <span class="tag">Web Development</span>
+        <span class="tag">Information Technology</span>
+        <span class="tag">UI/UX Enthusiast</span>
+        <span class="tag">Lifelong Learner</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOBBIES -->
+<div class="divider"></div>
+<section class="section" id="hobbies">
+  <div class="section-label">Outside the Classroom</div>
+  <h2 class="section-title">My Hobbies</h2>
+  <div class="hobbies-grid">
+    <div class="hobby-card"><span class="hobby-icon">🎮</span><div class="hobby-label">Online Gaming</div></div>
+    <div class="hobby-card"><span class="hobby-icon">🎬</span><div class="hobby-label">Movies &amp; Series</div></div>
+    <div class="hobby-card"><span class="hobby-icon">🎵</span><div class="hobby-label">Listening to Music</div></div>
+    <div class="hobby-card"><span class="hobby-icon">💻</span><div class="hobby-label">Learning Tech Skills</div></div>
+  </div>
+</section>
+
+<!-- FAVORITES -->
+<div class="divider"></div>
+<section class="section" id="favorites">
+  <div class="section-label">Around the Web</div>
+  <h2 class="section-title">Favorite Websites</h2>
+  <div class="fav-list">
+    <a class="fav-item" href="https://www.youtube.com" target="_blank" rel="noopener">
+      <span class="fav-num">01</span>
+      <span class="fav-icon">▶</span>
+      <span class="fav-name">YouTube</span>
+      <span class="fav-arrow">↗</span>
+    </a>
+    <a class="fav-item" href="https://www.google.com" target="_blank" rel="noopener">
+      <span class="fav-num">02</span>
+      <span class="fav-icon">🔍</span>
+      <span class="fav-name">Google</span>
+      <span class="fav-arrow">↗</span>
+    </a>
+    <a class="fav-item" href="https://github.com" target="_blank" rel="noopener">
+      <span class="fav-num">03</span>
+      <span class="fav-icon">🐙</span>
+      <span class="fav-name">GitHub</span>
+      <span class="fav-arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="divider"></div>
+<section class="section" id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">Contact Me</h2>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:caer916@email.com">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-meta">Email</div>
+        <div class="contact-val">caer916@email.com</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://www.facebook.com/cyrusallen.ronquillo" target="_blank" rel="noopener">
+      <div class="contact-icon">👤</div>
+      <div>
+        <div class="contact-meta">Facebook</div>
+        <div class="contact-val">cyrusallen.ronquillo</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Ronquillo Cyrus Allen</span> — Web Systems and Technologies</p>
+</footer>
+
+</body>
+</html>
